@@ -13,8 +13,9 @@ This write-up introduces the concepts the OSGi using Felix container. Writing ha
 * Modularisation of code
 * Plug and Play of services
 * Reduced Complexity
+* CLASSPATH Resolution
 More info [here](http://www.osgi.org/Technology/WhyOSGi)
-Some interesting conversation on [Stack-Overflow](http://stackoverflow.com/questions/106222/what-does-osgi-solve)
+* Some interesting conversation on [Stack-Overflow](http://stackoverflow.com/questions/106222/what-does-osgi-solve)
 
 # Whats is Felix ?
 * As told above, OSGi is a specification. Felix is implementation of this specification.
@@ -22,6 +23,113 @@ Some interesting conversation on [Stack-Overflow](http://stackoverflow.com/quest
 * Felix is a container. All the services are deployed onto the container which in turn run them
 * Its an Open Source software
 * Other flavours of OSGi are [Apache Aries](http://aries.apache.org/),[Apache ACE](http://en.wikipedia.org/wiki/Apache_ACE), [Knopflerfish](https://www.knopflerfish.org/), [Equinox](https://eclipse.org/equinox/), [Apache Karaf](http://karaf.apache.org/)
+
+## Classpath Resolution
+One of the most important features of the OSGi is the Classpath Resolution. So its better if we understand this concept!
+
+Consider a simple HelloWorld Program.
+``` java
+package com.vijet.osgisample.helloworld;
+
+/**
+* Sample Hello World Program
+*/
+public class HelloWorld {
+
+	public static void main(String[] args) {
+		System.out.println("Hello World");
+	}
+
+}
+```
+
+When we compile the code, the compiler compiles the code and converts the .java file to .class files that contains the ByteCode. We can run this file from the console by typing java HelloWorld (Assuming we have set the JAVA_HOME path variable). What happens internally ?
+
+When we type java HelloWorld, the JVM first resolves the class path. For this purpose it asks the class loader to load the relevant files (By default, the java uses the BOOTSTRAP CLASS LOADER to load the files. This class loader is the default class loader and developers can extend this class loader to there needs). The class loader first checks if the class is already loaded into the JVM. There can be only one class loaded into the JVM.
+
+By default, the general form for running the program is 
+
+```txt
+// Assuming JAVA_HOME is set
+<Foleder>> java <classpath> HelloWorld
+```
+
+By defualt, the JVM looks for the classes in the rt.jar (This jar is pre shipped with JRE and it contains most of the java classes such as System, java.lang.Object etc..). So when we type the java HelloWorld, the jvm checks if System class is been already loaded by some other program. If its loaded then the same instance is used, if not then it will load it freshly. If the class loader is not able to load the file from the rt.jar then it looks for other folders that are attached to the class path. If it finds the corresponding classes that its looking for then it stops the forward scan and loads the class. If the Class loader is not able to locate the file after searching all the folders on the class path, it will throw the ClassNotFoundException and exit.
+
+```txt
+C:\> java lib1.jar lib2.jar MyProgram.class // Assume it has a class called MyClass.java
+``` 
+
+Consider a above example. When we run the program, the class loader try to locate the <myPackageName>.MyClass file in all the packages of rt.jar. As it does not find the class there. It will try to locate the file in lib1.jar as it comes first in the list of class path. If the MyClass is present in the lib1.jar it will load the class and skip further resolution. If the class is not found in the lib1.jar, it will scan lib2.jar for the file and continues the process. After trying to locate the file in all the folders of the class path if it does not finds the class, it will throw the famous ClassNotFoundException. 
+
+So under JVM, its only the bootstrap class loader that loads the files. So all the classes that are loaded into the JVM, will be identified uniquely based on the <packageName><Classname><ClassLoader>. This triplet is a Unique identifier for any class.
+
+If one class is loaded from one Class loader and other class is loaded from another Class loader then if we try to cast one class to another then it will throw the class cast exception.
+
+Example:
+
+
+```java
+package com.vijet.osgisample.helloworld;
+
+public interface IHelloWorld {
+	public void sayHello();
+}
+
+```
+
+```java
+package com.vijet.osgisample.helloworld;
+
+public class HelloWorld implements IHelloWorld {
+
+	public void sayHello() {
+		System.out.println("Hello World");
+	}
+
+}
+
+
+```
+
+Lets assume we have made a jar (HelloWorld.jar) of these two files and shipped.
+
+```java
+package com.vijet.osgisample;
+
+import com.vijet.osgisample.helloworld.HelloWorld;
+import com.vijet.osgisample.helloworld.IHelloWorld;
+
+public class HelloWorldStartUpWithBootStrapClassLoader {
+	public static void main(String[] args) {
+		IHelloWorld helloWorld = new HelloWorld();
+		helloWorld.sayHello();
+	}
+}
+```
+
+```java
+package com.vijet.osgisample;
+
+import com.vijet.osgisample.helloworld.HelloWorld;
+import com.vijet.osgisample.helloworld.IHelloWorld;
+
+public class HelloWorldStartUpWithCustomClassLoader {
+	public static void main(String[] args) {
+		IHelloWorld helloWorld = new HelloWorld();
+		helloWorld.sayHello();
+	}
+}
+```
+
+When we run the first file java -jar HelloWorld.jar HelloWorldStartUpWithBootStrapClassLoader.class,the JVM looks the file com.vijet.osgisample.helloworld.HelloWorld in the JVM if its already loaded. As its not loaded the bootstrap class loader scans the rt.jar to look for class com.vijet.osgisample.helloworld.HelloWorld. It does not find any class so it scans the class path under HelloWorld.jar. It finds the class so it loads that class into the JVM. So the class that is loaded in the JVM and it will have the id (com.vijet.osgisample.helloworld.HelloWorld.BootStrapLoader), and the program finishes successfully.
+
+Now if we write a custom class loader and configure the program to use the custom class loader, then when we type java -jar HelloWorld.jar HelloWorldStartUpWithCustomClassLoader.class, then the JVM looks for the file com.vijet.osgisample.helloworld.HelloWorld in the JVM if its already loaded. As the File is already loaded, it will load the same class that is been loaded by the Bootstrap class loader, the reference of that class is given to this program. When the program tries to create a object, it will throw "ClasscastException" as the class loader are different even though the class is same!
+
+So to summarise, this problem might arise commonly in OSGi. 
+
+> _In OSGi, each bundle is associated with the different Class loader._
+
 
 ## Working with Felix
 
@@ -39,7 +147,7 @@ Coming soon
 ### Bundle
 * Bundles are the integral part of the OSGi framework
 * Bundles are nothing but normal java jar files. The only difference is that, they have some additional information about the jar, that the OSGi containers will understand. The JVM just ignore these parameters.
-* Every jar/ bundle has a description file called MANIFEST.MF under the jar that contains description about the jar/bundle. This MANIFEST.MF file contains the description in terms of KEY,VALUE pairs. The keys are usually referred as *** "BUNDLE-HEADERS" ***.
+* Every jar/ bundle has a description file called MANIFEST.MF under the jar that contains description about the jar/bundle. This MANIFEST.MF file contains the description in terms of KEY,VALUE pairs. The keys are usually referred as _"BUNDLE-HEADERS"_.
 #For Example
 When I built a jar from the eclipse it had some MANIFEST.MF file looks like this
 
@@ -78,7 +186,7 @@ Import-Package: org.osgi.framework;version="[1.5,2)", javax.naming, org.xml.sax,
 A list of headers can be found at this link.
 
 1. Bundle-SymbolicName
-This name refers to the id of the bundle. Inside the container the Bundle-SymbolicName needs to be unique. Its a *** MANDATORY *** header for a Bundle. Its a normal String that defines the bundle.
+This name refers to the id of the bundle. Inside the container the Bundle-SymbolicName needs to be unique. Its a _MANDATORY_ header for a Bundle. Its a normal String that defines the bundle.
 
 ``` txt
 Bundle-SymbolicName: Felix-HelloWorld-Sample
@@ -96,6 +204,6 @@ Bundle-Version: 1.0.0
 
 ```
 
-*** NOTE: *** 
+_NOTE:_
 * These are the only two mandatory headers for a jar to be identified as Bundle.
 * Its the combination of *Bundle-SymbolicName and Bundle-Version* that uniquely identifies a Bundle
