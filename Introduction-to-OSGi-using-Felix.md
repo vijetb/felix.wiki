@@ -136,14 +136,8 @@ So to summarise, this problem might arise commonly in OSGi.
 ### Setting up the development Environment
 As the development is based on the Java platform, we can use Eclipse IDE to build the services. The Osgi components can be built manually using eclipse or using the build tools like Maven, Gradle etc.
 
-Eclipse IDE
-<TODO>
-Integrating Maven with Eclipse
-<TODO>
-Integrating Gradle with Eclipse
-<TODO>
+This information is documented [here](https://github.com/vijetb/felix/wiki/Development-Environment-Setup).
 
-Coming soon
 ### Bundle
 * Bundles are the integral part of the OSGi framework
 * Bundles are nothing but normal java jar files. The only difference is that, they have some additional information about the jar, that the OSGi containers will understand. The JVM just ignore these parameters.
