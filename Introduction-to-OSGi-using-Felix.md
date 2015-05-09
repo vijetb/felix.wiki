@@ -14,6 +14,7 @@ This write-up introduces the concepts the OSGi using Felix container. Writing ha
 * Plug and Play of services
 * Reduced Complexity
 More info [here](http://www.osgi.org/Technology/WhyOSGi)
+Some interesting conversation on [Stack-Overflow](http://stackoverflow.com/questions/106222/what-does-osgi-solve)
 
 # Whats is Felix ?
 * As told above, OSGi is a specification. Felix is implementation of this specification.
@@ -37,5 +38,17 @@ Integrating Gradle with Eclipse
 Coming soon
 ### Bundle
 * Bundles are the integral part of the OSGi framework
-* 
+* Bundles are nothing but normal java jar files. The only difference is that, they have some additional information about the jar, that the OSGi containers will understand. The JVM just ignore these parameters.
+* Every jar/ bundle has a description file called MANIFEST.MF under the jar that contains description about the jar/bundle. This MANIFEST.MF file contains the description in terms of KEY,VALUE pairs.
+
+For Example
+When I built a jar from the eclipse it had some MANIFEST.MF file looks like this
+
+``` txt
+ Manifest-Version: 1.0
+ Built-By: Vijet
+ Build-Jdk: 1.7.0_45
+ Created-By: Apache Maven 3.2.1
+ Archiver-Version: Plexus Archiver
+```
 
