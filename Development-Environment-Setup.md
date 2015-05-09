@@ -17,11 +17,12 @@ Download the Eclipse IDE from [here](http://eclipse.org/downloads/packages/eclip
 Navigate to File -> Preferences -> General -> Network Connections on MAC
 Navigate to Help -> Preferences -> General -> Network Connections on Windows
 
-![ECLIPSE_NETWORK_SETUP](https://cloud.githubusercontent.com/assets/6482380/7551632/3587ec52-f6ae-11e4-846d-65f3a53f3fbb.png)
+![NETWORK_CONNECTIONS](https://cloud.githubusercontent.com/assets/6482380/7551633/3591e6f8-f6ae-11e4-862c-1b3c71be3419.png)
 
 Select Manual and setup the username, password, proxy URL and port
+![ECLIPSE_NETWORK_SETUP](https://cloud.githubusercontent.com/assets/6482380/7551632/3587ec52-f6ae-11e4-846d-65f3a53f3fbb.png)
 
-![NETWORK_CONNECTIONS](https://cloud.githubusercontent.com/assets/6482380/7551633/3591e6f8-f6ae-11e4-862c-1b3c71be3419.png)
+
 
 
 
