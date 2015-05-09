@@ -21,3 +21,21 @@ More info [here](http://www.osgi.org/Technology/WhyOSGi)
 * Felix is a container. All the services are deployed onto the container which in turn run them
 * Its an Open Source software
 * Other flavours of OSGi are [Apache Aries](http://aries.apache.org/),[Apache ACE](http://en.wikipedia.org/wiki/Apache_ACE), [Knopflerfish](https://www.knopflerfish.org/), [Equinox](https://eclipse.org/equinox/), [Apache Karaf](http://karaf.apache.org/)
+
+## Working with Felix
+
+### Setting up the development Environment
+As the development is based on the Java platform, we can use Eclipse IDE to build the services. The Osgi components can be built manually using eclipse or using the build tools like Maven, Gradle etc.
+
+Eclipse IDE
+<TODO>
+Integrating Maven with Eclipse
+<TODO>
+Integrating Gradle with Eclipse
+<TODO>
+
+Coming soon
+### Bundle
+* Bundles are the integral part of the OSGi framework
+* 
+
