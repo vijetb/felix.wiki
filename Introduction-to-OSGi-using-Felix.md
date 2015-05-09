@@ -258,4 +258,29 @@ Bundle-Copyright: MIT LISCENCE
 ...
 ```
 
+9. Bundle-Description
+This header gives the Description of the Bundle for Human Consumption. Not that much use for the container.
+``` txt
+...
+Bundle-Description: Bundle Logging the persistence framework
+...
+```
+
+10. Bundle-DocURL
+This header gives the Description of the Document URL. Not that much use to the container.
+``` txt
+...
+Bundle-DocURL: https://github.com/vijetb/felix/wiki/
+...
+```
+
+11. DynamicImport-Package
+This header instructs the container to look for the packages that are specified to locate dynamically during runtime rather than compile time. This header is under confusion and I belive it will be removed. Try not to use this header
+``` txt
+...
+DynamicImport-Package: com.sql.*
+...
+```
+What its instructing to the Container is that, when the container is looking for the class, it checks from each of the bundles who are exporting this classes. If any of the components are able to resolve it then it resolves this bundle. There is a chance of getting MethodNotFoundException if the bundle under resolution gets some other reference due to dynamic import if something its not expecting. 
+Example: here are are instructing the container that, the bundle does know who is providing me a SQL connection, i dont mind mySQL, Oracle or any other connection. I will be able to use it. If there are some methods that are there in mySQL and are not there in Oracle and if the resolving bundle refers to MySql instead of Oracle, then the bundle under resolution can not find some of the methods.
 
