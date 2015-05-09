@@ -15,4 +15,9 @@ This write-up introduces the concepts the OSGi using Felix container. Writing ha
 * Reduced Complexity
 More info [here](http://www.osgi.org/Technology/WhyOSGi)
 
-# 
+# Whats is Felix ?
+* As told above, OSGi is a specification. Felix is implementation of this specification.
+* Felix is a basic building block, all the other flavours of OSGi are build on Felix
+* Felix is a container. All the services are deployed onto the container which in turn run them
+* Its an Open Source software
+* Other flavours of OSGi are [Apache Aries](http://aries.apache.org/),[Apache ACE](http://en.wikipedia.org/wiki/Apache_ACE), [Knopflerfish](https://www.knopflerfish.org/), [Equinox](https://eclipse.org/equinox/), [Apache Karaf](http://karaf.apache.org/)
