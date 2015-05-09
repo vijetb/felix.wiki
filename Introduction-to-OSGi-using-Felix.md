@@ -71,8 +71,8 @@ Bundle-SymbolicName: Felix-HelloWorld-Sample
 Import-Package: org.osgi.framework;version="[1.5,2)", javax.naming, org.xml.sax, javax.xml.parsers, org.xml.sax.helpers, org.xml.sax.ext
 
 ```
-# As we can see, the MANIFEST.MF file in the jar contains some additional information that will be understood by the container and reacts to it.
-# Once we deploy the bundle on to the container, the container unpacks the bundle, reads the MANIFEST.MF file and try to understand it by looking for some of the predefined tags that are understood by the container. If the container finds those tags it will identify it as a Bundle and process it. If the container didn't find the tags that its looking for, it will just ignore this Bundle.
+* As we can see, the MANIFEST.MF file in the jar contains some additional information that will be understood by the container and reacts to it.
+* Once we deploy the bundle on to the container, the container unpacks the bundle, reads the MANIFEST.MF file and try to understand it by looking for some of the predefined tags that are understood by the container. If the container finds those tags it will identify it as a Bundle and process it. If the container didn't find the tags that its looking for, it will just ignore this Bundle.
 
 ### Description of the Bundle-Headers
 A list of headers can be found at this link.
