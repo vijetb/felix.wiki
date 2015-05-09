@@ -183,7 +183,7 @@ Import-Package: org.osgi.framework;version="[1.5,2)", javax.naming, org.xml.sax,
 * Once we deploy the bundle on to the container, the container unpacks the bundle, reads the MANIFEST.MF file and try to understand it by looking for some of the predefined tags that are understood by the container. If the container finds those tags it will identify it as a Bundle and process it. If the container didn't find the tags that its looking for, it will just ignore this Bundle.
 
 ### Description of the Bundle-Headers
-A list of headers can be found at this link.
+A list of headers can be found at this [link](http://wiki.osgi.org/wiki/Category:Manifest_Header).
 
 1. Bundle-SymbolicName
 This name refers to the id of the bundle. Inside the container the Bundle-SymbolicName needs to be unique. Its a _MANDATORY_ header for a Bundle. Its a normal String that defines the bundle.
@@ -207,3 +207,55 @@ Bundle-Version: 1.0.0
 _NOTE:_
 * These are the only two mandatory headers for a jar to be identified as Bundle.
 * Its the combination of *Bundle-SymbolicName and Bundle-Version* that uniquely identifies a Bundle
+
+3. Bundle-Activator
+This header defines the starting point for the bundle. Its like the describing the Class that contains the main method. The fully qualified name should be mentioned. If the container is not able to locate the class it throws the exception. Only one class can be given as the Activator.
+There are different ways of starting the Bundle, using Bundle-Activator is one of the ways.
+``` txt
+...
+Bundle-Activator: com.vijet.osgisample.helloworld.HelloWorldActivator
+...
+
+```
+
+4. Bundle-ActivationPolicy
+This header defines how the bundles should be started. The possible values for this are currently only one "lazy", which means the bundle will be activated only when it receives a request. If we dont specify this header it will activated as soon as its started.
+``` txt
+...
+Bundle-ActivationPolicy: lazy
+...
+```
+
+5. Bundle-Category
+This header defines the category of the Bundles for Human Consumption. Not that much useful for the container.
+``` txt
+...
+Bundle-Category: under Development| Buggy 
+...
+```
+6. Bundle-ClassPath
+This header instructs the Container to look for the classes at the path specified by the Bundle-Classpath to locate the classes to load. By default it value is . (root). More info have a look at Bundle classpath Resolution section.
+``` txt
+...
+Bundle-ClassPath: .,abc.jar,mycustomjar.jar
+...
+```
+
+7. Bundle-ContactAddress
+Human Readable description of the Bundle that describes the developer of the Bundle or the organisation.
+Not that much use for the container.
+``` txt
+...
+Bundle-ContactAddress: bvijet@gmail.com
+...
+```
+
+8. Bundle-Copyright
+Human Readable Description of the Bundle. Not that much use for the container.
+``` txt
+...
+Bundle-Copyright: MIT LISCENCE
+...
+```
+
+
