@@ -355,12 +355,51 @@ Bundle-Name: HelloWorld - An OSGi service that exposes a HelloWorld Service.
 ```
 
 22. Bundle-NativeCode
+This header is for human consumption and it has nothing to do with the OSGi container. It just specifies which are the native code or libraries that are being used by the bundle. OSGi container just ignores this header.
+
+
 23. Provide-Capability
+This bundle header is some what similar to Export-Packages. This header gives the information about the bundle as a whole. The data of this header will be consumed by the Require-Capability. Not used usually. 
+``` txt
+...
+Provide-Capability: language=english,speed=220
+...
+```
+
 24. Require-Bundle
+Coming soon
+
 25. Require-Capability
+This header is used to consume the details that are exposed by the bundles that are declared Provide-Capability header.
+``` txt
+...
+Require-Capability: language=english,speed=220
+...
+```
+
 26. Bundle-RequiredExecutionEnvironment
+This header presents a list of Execution Environments that must be present for this bundle to install.
+
+``` txt
+...
+Bundle-RequiredExecutionEnvironment: Java-SE-1.7, Windows-7
+...
+```
+
 27. Service-Component
-28. Bundle-SymbolicName
+Coming soon
 29. Bundle-UpdateLocation
+This header specifies the location where the updates to the Bundle will be placed. This Bundle that is waiting to be updated will invoke Bundle.Update() method. If any bundle has specified this header, then the container will look for the file under that path and if there are any files then it will update the bundle.
+``` txt
+...
+Bundle-UpdateLocation: ./vijet/helloworld
+...
+```
 30. Bundle-Vendor
-31. Bundle-Version
+This header is for human consumption and it has nothing to do with the OSGi container. It just specifies who is the vendor of the Bundle.
+
+``` txt
+...
+Bundle-Vendor: XYZ Company..
+...
+```
