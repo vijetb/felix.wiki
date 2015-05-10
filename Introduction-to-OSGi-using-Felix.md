@@ -248,7 +248,7 @@ Bundle-ContactAddress: bvijet@gmail.com
 Human Readable Description of the Bundle. Not that much use for the container.
 ``` txt
 ...
-Bundle-Copyright: MIT LISCENCE
+Bundle-Copyright: Copyright  information..
 ...
 ```
 
@@ -278,3 +278,89 @@ DynamicImport-Package: com.sql.*
 What its instructing to the Container is that, when the container is looking for the class, it checks from each of the bundles who are exporting this classes. If any of the components are able to resolve it then it resolves this bundle. There is a chance of getting MethodNotFoundException if the bundle under resolution gets some other reference due to dynamic import if something its not expecting. 
 Example: here are are instructing the container that, the bundle does know who is providing me a SQL connection, i dont mind mySQL, Oracle or any other connection. I will be able to use it. If there are some methods that are there in mySQL and are not there in Oracle and if the resolving bundle refers to MySql instead of Oracle, then the bundle under resolution can not find some of the methods.
 
+12. Export-Package
+This header instructs the container what all packages are going to be exposed from the current bundle. This is optional header. The bundle can also specify how to expose a particular class rather than the whole package. More infomation regarding exposing the bundle can be found here.
+
+(Also read Import-Package tag)
+``` txt
+...
+Export-Package: com.vijet.osgisample.helloworld
+...
+```
+This header instructs the container that all the classes that are present under the package _com.vijet.osgisample.helloworld_ will be exposed to the under bundles.
+
+13. Fragment-Host
+Coming soon!
+
+14. Bundle-Icon
+This header instructs the container to provide the icon for the bundle. This is optional and not usually used.
+
+``` txt
+...
+Bundle-Icon: http://www.example.com/sampleIcon.png
+...
+```
+
+15. Import-Package
+This is an important Header which is usually observed in all the OSGi bundles. This header instructs the container to check if there are any services deployed in the container who are providing these packages. This is necessary when the bundles are depending on some of the classes that needs to be imported by other packages. Multiple packages can be specified by separating the list by ','.
+
+More information on this can be found here.
+
+``` txt
+...
+Import-Package: com.vijet.osgisample.helloworld
+...
+```
+
+16. Import-Service
+Coming soon
+
+17. Bundle-License
+This header specifies the License under which this bundle can be used.
+
+``` txt
+...
+Bundle-License: Apache-license
+...
+```
+
+18. Bundle-Localization
+This bundle header can inform the container to pick up the respective the properties file depending on the locale. Not used usually.
+
+``` txt
+...
+Bundle-Localization: path/to/localfile
+...
+```
+
+19. Main-Class
+This header is not a OSGi specification. This is not read by the OSGi Container.
+
+20. Bundle-ManifestVersion
+This header is optional and just indicates the which specification is being used. By default its value is 2.
+
+``` txt
+...
+Bundle-ManifestVersion: 2
+...
+```
+
+21. Bundle-Name
+This header gives the Name to the bundle. In earlier versions of the OSGi this header was used as the identifier of the bundles. Current versions use Bundle-SymbolicName as a identifier.
+
+``` txt
+...
+Bundle-Name: HelloWorld - An OSGi service that exposes a HelloWorld Service.
+...
+```
+
+22. Bundle-NativeCode
+23. Provide-Capability
+24. Require-Bundle
+25. Require-Capability
+26. Bundle-RequiredExecutionEnvironment
+27. Service-Component
+28. Bundle-SymbolicName
+29. Bundle-UpdateLocation
+30. Bundle-Vendor
+31. Bundle-Version
