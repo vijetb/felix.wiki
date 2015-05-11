@@ -403,3 +403,28 @@ This header is for human consumption and it has nothing to do with the OSGi cont
 Bundle-Vendor: XYZ Company..
 ...
 ```
+
+## Bundle Life-cycle
+
+An OSGi Bundle can be in one of these states
+* INSTALLED
+* RESOLVE
+* STARTING
+* ACTIVE
+* STOPPING
+* UNINSTALLED
+
+![](https://cloud.githubusercontent.com/assets/6482380/7570682/9afd2016-f82f-11e4-8bc5-aa90122ecaf5.png)
+
+INSTALLED -  A bundle is said to be in INSTALLED state when the OSGi container identifies that the jar is a OSGi bundle.
+
+RESOLVE -  A bundle is said to be in Resolved state when the OSGi container is able to meet the requirements of the Bundle in terms of all the Import-Packages, Export-Packages etc.
+
+STARTING - A bundle is said to be in STARTING STATE if the OSGi container is about to start its execution. This is very transient state
+
+ACTIVE - A bundle is said to be in ACTIVE STATE when it has resolved all the dependencies and is able detected by the container. It executes the BundleActivator or starts the service using Blueprint depending on the type of Bundle.
+
+STOPPING -  A bundle is said to be in STOPPING STATE when it has to revoke its service offering to the container. Its a transient state and the bundle does not stay for a long time here in this state.
+
+UNINSTALL - A bundle is said to be in UNINSTALL STATE when the bundle is said to be removed from the container. 
+
