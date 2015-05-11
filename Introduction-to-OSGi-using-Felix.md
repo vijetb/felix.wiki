@@ -429,3 +429,94 @@ STOPPING -  A bundle is said to be in STOPPING STATE when it has to revoke its s
 UNINSTALL - A bundle is said to be in UNINSTALL STATE when the bundle is said to be removed from the container. 
 
 Nice explanation can even be found [here](https://developer.atlassian.com/docs/atlassian-platform-common-components/plugin-framework/behind-the-scenes-in-the-plugin-framework/lifecycle-of-a-bundle).
+
+## What is Felix ?
+As specified earlier, OSGi is a specification. Apache Felix is a implementation of the specification. Its basically is a container that hosts the bundles and also provide communications between them.
+
+* It's not possible to communicate with the felix container directly. So we make use of GOGO shell to communicate to the Felix.
+
+![](https://cloud.githubusercontent.com/assets/6482380/7571305/660423a0-f834-11e4-97a4-d3054ae66dcc.png)
+
+* The framework can be downloaded from [here](http://felix.apache.org/downloads.cgi).
+* Extract the framework on the local machine, and the container can be stated below, you should be able to see the gogo shell.
+
+```txt
+home\vijet\felix-framework-5.0.0> java -jar bin\felix.jar
+```
+_NOTE:_ Make sure you start the felix jar from the HOME directory of the unzipped Felix framework container, not from within the bin folder.
+
+Image coming soon!
+
+* some important gogo shell commands
+
+1. Help - This command list all the commands that are present in the gogo shell,
+
+```cmd
+g! help                // lists all the commands
+g! help lb             // describes the function of the lb command
+```
+Image coming soon!
+
+2. lb(List Bundles) - This command list all the bundles and there current states inside the container
+
+```cmd
+g! lb                  // describes the function of the lb command
+```
+Image coming soon!
+
+3. install file - This command is used to install the bundle into the container. When the bundle is installed the container assigns a Bundle-Id to the bundle.
+```cmd
+g! install file://c://vijet//osgi//sampleapp.jar        
+```
+Image coming soon!
+
+4. resolve - This command is used to resolve the dependencies of the bundle.
+ ```cmd
+g! resolve 7        // 7 is the bundle id
+```
+Image coming soon!
+
+5. start - This command is used to start the bundle. If the bundle is installed it will be resolved and then started.
+ ```cmd
+g! start 7        // 7 is the bundle id
+```
+Image coming soon!
+
+6. stop - This command is used to stop the bundle that is active. If the bundle is active then it will move from the ACTIVE state to the RESOLVED STATE.
+ ```cmd
+g! stop 7        // 7 is the bundle id
+```
+Image coming soon!
+
+
+7. uninstall - this command uninstall the bundle from the container. 
+ ```cmd
+g! uninstall 7        // 7 is the bundle id
+```
+Image coming soon!
+
+8. headers - this command shows all the headers associated with the bundle. Its very useful when we are debugging as we know what are the options that are there in the manifest file when we generated it
+
+ ```cmd
+g! headers 7        // 7 is the bundle id
+```
+Image coming soon!
+
+9. which -  this command shows all the dependencies that are associated with the bundle. This is one of the very important command that can prove to be handy during resolution of the bundles. It clearly tells which is the bundle from which the current bundle is importing the classes.
+ ```cmd
+g! which 7        // 7 is the bundle id
+```
+Image coming soon!
+
+10. refresh - this command refreshes the container for all the bundles. The container needs to be refreshed when we uninstall a bundles as the container is going to cache certain information of the bundles.
+ ```cmd
+g! refresh 
+```
+Image coming soon!
+
+11. update -  this command is used to update the bundle. The container checks the default path and updates the bundle.
+ ```cmd
+g! update 7        // 7 is the bundle id
+```
+Image coming soon!
+
