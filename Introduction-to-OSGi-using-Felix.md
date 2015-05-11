@@ -416,7 +416,7 @@ An OSGi Bundle can be in one of these states
 
 ![](https://cloud.githubusercontent.com/assets/6482380/7570682/9afd2016-f82f-11e4-8bc5-aa90122ecaf5.png)
 
-INSTALLED -  A bundle is said to be in INSTALLED state when the OSGi container identifies that the jar is a OSGi bundle.
+INSTALLED -  A bundle is said to be in INSTALLED state when the OSGi container identifies that the jar is a OSGi bundle. Also, if all the dependencies are not able to be solved then its said to be in INSTALLED state.
 
 RESOLVE -  A bundle is said to be in Resolved state when the OSGi container is able to meet the requirements of the Bundle in terms of all the Import-Packages, Export-Packages etc.
 
@@ -428,3 +428,4 @@ STOPPING -  A bundle is said to be in STOPPING STATE when it has to revoke its s
 
 UNINSTALL - A bundle is said to be in UNINSTALL STATE when the bundle is said to be removed from the container. 
 
+Nice explanation can even be found [here](https://developer.atlassian.com/docs/atlassian-platform-common-components/plugin-framework/behind-the-scenes-in-the-plugin-framework/lifecycle-of-a-bundle).
