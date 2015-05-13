@@ -520,3 +520,22 @@ g! update 7        // 7 is the bundle id
 ```
 Image coming soon!
 
+## Import Headers and Export Headers
+
+It's worth to learn a bit more about these two headers as most of the time, during the bundle resolution process most of the errors may arise from these parts.
+
+### Exporting packages
+* This header is specified if the bundle wants to expose some of the packages to the other bundles
+* This header is used when we know that there is some other bundle which are is/ are importing these packages
+* If we don't specify this header in the build instruction of the bundle creation, then the build tool will expose all the packages of the bundle to the other bundle (check)
+* If we want to specify only one package of our bundle then it can be exposed like this
+```cmd
+Export-Package: com.vijet.osgisample.helloworld    
+```
+This header will make all the classes that are present in this bundle to be exposed to the container so that any other bundle can import this package and use it.
+* If we want to specify a list of packages to be exposed then we can use a comma delimiter for the list of packages
+```cmd
+Export-Package: com.vijet.osgisample.helloworld, com.vijet.osgisample.mypackage,com.vijet.osgisample.mypackage1    
+```
+* If we want to give some additional information of the package 
+
