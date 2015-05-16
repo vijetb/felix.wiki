@@ -538,4 +538,37 @@ This header will make all the classes that are present in this bundle to be expo
 Export-Package: com.vijet.osgisample.helloworld, com.vijet.osgisample.mypackage,com.vijet.osgisample.mypackage1    
 ```
 * If we want to give some additional information of the package 
+TODO
 
+
+## Bundle Resolution Process
+
+This is a most important part in OSGi, it describes how the Bundle is resolved during the course of its execution.
+
+When we build a bundle, and deploy it on the container, the container will try to resolve the bundle by looking for all the classes that the bundle depends on. Every bundle is associated with the class loader and it is this class loader that helps to resolve the bundle by getting all the classes that it depends upon for execution.
+
+Here is the algorithm:
+
+Step #1: 
+If the bundle uses the classes from java.* or javax.* packages then it invokes the BootStrapLoader to load those clasess. If the classes are found then the resolution process continues to step #2 otherwise, it resolution fails with an expception.
+
+Step #2:
+If the bundle uses some custom classes that are imported from the packages ( Ex com.vijet.osgisample.helloworld.IHelloWorld) then, the class loader checks the manifest file to check if  there is an import package entry in the MANIFEST.MF file. If the Import package entry then the algorithm proceeds to Step #2.1 else goes to Step 3
+	Step #2.1:	If there is an import statement for that package, then the class loader asks the container to get the bundles that are exporting that packages. If there are bundles that are exposing the packages and the classes are found in that package, then the current bundle is resolved. Otherwise (if there are no bundles that are exposing that package or there are bundles that are exposing the package, but there are no corresponding class in that package) then the resolution ends with exception.
+
+Step #3:
+It checks if there is an entry called Required-Bundle in the MANIFEST.MF. If there is an entry then it goes to step 3.1 otherwise Step #4.
+	Step #3.1: If there is an Required-Bundle entry in the MANIFEST, it checks the container if there is any bundle with that Bundle-SymbolicName that is exposing that package. If there is Bundle with that name that is exposing the packages and the corresponding class is found then the bundle is resolved, otherwise (if the bundle is not present or the bundle is present and the packages are exposed, but there is no required class exposed by the bundle)the resolution ends with exception.
+
+Step #4:
+It checks if there is an entry of Bundle-Classpath in the Manifest.MF. If the entry is there then it goes to Step 4.1 otherwise Step 5
+	Step #3.1: It reads the classpath and iterates across all the folders of the classpath to check if it finds that package. If it finds the package and the corresponding class is found then current bundle is resolved, if not (there are no )then the resolution ends with an exception.
+	
+Step #5: 
+It checks if the current bundle is a Fragment. If its a fragment, then it checks through Step #5.1 otherwise it goes to Step 6.
+	Step #5.1: If the bundle is a fragment, it checks who is host bundle and if he is exposing the packages. If the host bundles is exposing the required package along with the classes then the bundle is resolved, otherwise (if host bundle is not found or the packages are not exposed by the host bundle)resolution ends with exception.
+	
+Step #6: It checks if there is an entry called "Dynamic-Import" in the MANIFEST.MF file. If there is an entry in the MANIFEST.MF then it goes to Step#6.1 else to Step #7.
+	Step #6.1: If the bundle contains the Dynaimc-Import entry, it checks the container if there are any bundles that are matching this import. If there are any bundles exposing the packages and contains the classes that are matching this dynamic-Import statement, then the current bundle is resolved. Otherwise (if there are no bundles that are matching the dynamic-Import entry) then the resolution ends with an Exception.
+	
+Step #7: The package is not found, the resolution process ends with an exception.
