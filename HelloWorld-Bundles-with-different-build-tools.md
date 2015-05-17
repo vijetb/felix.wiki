@@ -37,4 +37,4 @@ On, eclipse we need to create this MANIFEST.MF file and add the MANIFEST HEADERS
 
 The following diagram will illustrate the process
 
-https://cloud.githubusercontent.com/assets/6482380/7669608/6c3ec5c6-fc9a-11e4-9690-aad25040f166.png
+![Bundle Creation Diagram](https://cloud.githubusercontent.com/assets/6482380/7669608/6c3ec5c6-fc9a-11e4-9690-aad25040f166.png)
