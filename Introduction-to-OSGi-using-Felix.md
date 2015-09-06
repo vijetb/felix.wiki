@@ -22,7 +22,7 @@ More info [here](http://www.osgi.org/Technology/WhyOSGi)
 * Felix is a basic building block, all the other flavors of OSGi are build on Felix
 * Felix is a container. All the services are deployed onto the container which in turn run them
 * Its an Open Source software
-* Other flavours of OSGi are [Apache Aries](http://aries.apache.org/),[Apache ACE](http://en.wikipedia.org/wiki/Apache_ACE), [Knopflerfish](https://www.knopflerfish.org/), [Equinox](https://eclipse.org/equinox/), [Apache Karaf](http://karaf.apache.org/)
+* Other flavours of OSGi are [Apache Aries](http://aries.apache.org/),[Apache ACE](http://en.wikipedia.org/wiki/Apache_ACE), [Knopflerfish] (https://www.knopflerfish.org/), [Equinox]  (https://eclipse.org/equinox/), [Apache Karaf] (http://karaf.apache.org/)
 
 ## Modularization of code
 * Through OSGi its possible to modularize the software function by exposing only those functions that are needed by the other components and hiding the others.
@@ -56,9 +56,9 @@ public class HelloWorld {
 }
 ```
 
-When we compile the code, the compiler compiles the code and converts the .java file to .class files that contains the ByteCode. We can run this file from the console by typing java HelloWorld (Assuming we have set the JAVA_HOME path variable). What happens internally ?
+When we compile the code, the JVM compiler compiles the code and converts the .java file to .class files that contains the ByteCode. We can run this file from the console by typing java HelloWorld (Assuming we have set the JAVA_HOME path variable). What happens internally ?
 
-When we type java HelloWorld, the JVM first resolves the class path. For this purpose it asks the class loader to load the relevant files (By default, the java uses the BOOTSTRAP CLASS LOADER to load the files. This class loader is the default class loader and developers can extend this class loader to there needs). The class loader first checks if the class is already loaded into the JVM. There can be only one class loaded into the JVM.
+When we type java HelloWorld, the JVM first resolves the class path. Classpath contains all the files that are needed for the JVM to compile the program. For this purpose it asks the class loader to load the relevant files (By default, the java uses the BOOTSTRAP CLASS LOADER to load the files. This class loader is the default class loader and developers can extend this class loader to there needs). The class loader first checks if the class is already loaded into the JVM. There can be only one class loaded into the JVM.
 
 By default, the general form for running the program is 
 
@@ -67,7 +67,7 @@ By default, the general form for running the program is
 <Foleder>> java <classpath> HelloWorld
 ```
 
-By defualt, the JVM looks for the classes in the rt.jar (This jar is pre shipped with JRE and it contains most of the java classes such as System, java.lang.Object etc..). So when we type the java HelloWorld, the jvm checks if System class is been already loaded by some other program. If its loaded then the same instance is used, if not then it will load it freshly. If the class loader is not able to load the file from the rt.jar then it looks for other folders that are attached to the class path. If it finds the corresponding classes that its looking for then it stops the forward scan and loads the class. If the Class loader is not able to locate the file after searching all the folders on the class path, it will throw the ClassNotFoundException and exit.
+The JVM looks for the classes in the rt.jar (This jar is pre shipped with JRE and it contains most of the java classes such as System, java.lang.Object etc..). So when we type the java HelloWorld, the jvm checks if System class is been already loaded by some other program. If its loaded then the same instance is used, if not then it will load it freshly. If the class loader is not able to load the file from the rt.jar then it looks for other folders that are attached to the class path. If it finds the corresponding classes that its looking for then it stops the forward scan and loads the class. If the Class loader is not able to locate the file after searching all the folders on the class path, it will throw the ClassNotFoundException and exit.
 
 ```txt
 C:\> java lib1.jar lib2.jar MyProgram.class // Assume it has a class called MyClass.java
