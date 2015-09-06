@@ -1,16 +1,16 @@
 # Introduction
 
-This write-up introduces the concepts the OSGi using Felix container. Writing has been a hobby, and at a same time its the way I can remember the things and help the fellow developers. Lets dig in...
+This write-up introduces the different concepts of OSGi using Felix container using hello world examples that can be extended based on the software needs. 
 
 # What is OSGi ?
 * OSGi stands for Open Source Gateway initiative
 * OSGi is a specification that describes a modular system and a software service platform by implementing a Dynamic Component Model, by allowing the services to plug and play fashion without restarting the JVM.
 * Its implemented for Java Platform
-* Eclipse is a best example, the different services can be applied to the eclipse IDE (plugins) without restarting the IDE
+* Eclipse is a best example, the different plugins(aka services) can be applied to the eclipse IDE without restarting the IDE
 * More about OSGi can be found [here](http://www.osgi.org/Main/HomePage)
 
 # Why OSGi ?
-* Modularisation of code
+* Modularization of code
 * Plug and Play of services
 * Reduced Complexity
 * CLASSPATH Resolution
@@ -18,14 +18,27 @@ More info [here](http://www.osgi.org/Technology/WhyOSGi)
 * Some interesting conversation on [Stack-Overflow](http://stackoverflow.com/questions/106222/what-does-osgi-solve)
 
 # Whats is Felix ?
-* As told above, OSGi is a specification. Felix is implementation of this specification.
-* Felix is a basic building block, all the other flavours of OSGi are build on Felix
+* As mentioned, OSGi is a specification. Felix is *implementation* of this specification.
+* Felix is a basic building block, all the other flavors of OSGi are build on Felix
 * Felix is a container. All the services are deployed onto the container which in turn run them
 * Its an Open Source software
 * Other flavours of OSGi are [Apache Aries](http://aries.apache.org/),[Apache ACE](http://en.wikipedia.org/wiki/Apache_ACE), [Knopflerfish](https://www.knopflerfish.org/), [Equinox](https://eclipse.org/equinox/), [Apache Karaf](http://karaf.apache.org/)
 
+## Modularization of code
+* Through OSGi its possible to modularize the software function by exposing only those functions that are needed by the other components and hiding the others.
+* It provides Data Abstraction to a very high degree
+* More on this can be seen on Bundles
+
+## Plug and Play of services
+* Through OSGi its possible to start and stop the bundle at runtime and the system can automatically decide.
+* Its possible to even update the bundle on the fly!
+
+## Reduced complexity
+* By breaking the whole software into chunks and with the modularization feature, the complexity can be reduced drastically and can be made simple by exposing the functions that are only needed by the other services.
+* Maintenance cost can be lower as the service can be independently deployed.
+
 ## Classpath Resolution
-One of the most important features of the OSGi is the Classpath Resolution. So its better if we understand this concept!
+One of the most important features of the OSGi is the *Classpath Resolution*. Lets dig deep into it!
 
 Consider a simple HelloWorld Program.
 ``` java
