@@ -155,7 +155,8 @@ This information is documented [here](https://github.com/vijetb/felix/wiki/Devel
 * Bundles are the integral part of the OSGi framework
 * Bundles are nothing but normal java jar files. The only difference is that, they have some additional information about the jar, that the OSGi containers will understand. The JVM just ignore these parameters.
 * Every jar/ bundle has a description file called MANIFEST.MF under the jar that contains description about the jar/bundle. This MANIFEST.MF file contains the description in terms of KEY,VALUE pairs. The keys are usually referred as _"BUNDLE-HEADERS"_.
-#For Example
+
+For Example
 When I built a jar from the eclipse it had some MANIFEST.MF file looks like this
 
 ``` txt
@@ -189,8 +190,14 @@ Import-Package: org.osgi.framework;version="[1.5,2)", javax.naming, org.xml.sax,
 * As we can see, the MANIFEST.MF file in the jar contains some additional information that will be understood by the container and reacts to it.
 * Once we deploy the bundle on to the container, the container unpacks the bundle, reads the MANIFEST.MF file and try to understand it by looking for some of the predefined tags that are understood by the container. If the container finds those tags it will identify it as a Bundle and process it. If the container didn't find the tags that its looking for, it will just ignore this Bundle.
 
+> All bundles are jar, but all jars are not bundles!!!
+
 ### Description of the Bundle-Headers
-A list of headers can be found at this [link](http://wiki.osgi.org/wiki/Category:Manifest_Header).
+A list of headers can be found at this [link](http://wiki.osgi.org/wiki/Category:Manifest_Header). There are two kinds of Headers:
+* Mandatory Headers
+These headers are required by the container to recognize the jar as the bundle. If these headers are not present then bundle is considered as a jar.
+* Optional Headers
+These headers are not mandatory. These may be given for the developers to understand some information about the bundle or some version information.
 
 1. Bundle-SymbolicName
 This name refers to the id of the bundle. Inside the container the Bundle-SymbolicName needs to be unique. Its a _MANDATORY_ header for a Bundle. Its a normal String that defines the bundle.
