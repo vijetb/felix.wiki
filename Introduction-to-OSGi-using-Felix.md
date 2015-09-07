@@ -466,9 +466,9 @@ UNINSTALL - A bundle is said to be in UNINSTALL STATE when the bundle is said to
 Nice explanation can even be found [here](https://developer.atlassian.com/docs/atlassian-platform-common-components/plugin-framework/behind-the-scenes-in-the-plugin-framework/lifecycle-of-a-bundle).
 
 ## What is Felix ?
-As specified earlier, OSGi is a specification. Apache Felix is a implementation of the specification. Its basically is a container that hosts the bundles and also provide communications between them.
+As specified earlier, OSGi is a specification. Apache Felix is a implementation of the OSGi specification. Its basically is a container that hosts the bundles and also communicates between them.
 
-* It's not possible to communicate with the felix container directly. So we make use of GOGO shell to communicate to the Felix.
+* It's not possible to communicate with the felix container directly. So we make use of GOGO shell to communicate to the Felix. So, GOGO shell acts as a mediator between we and the Felix container.
 
 ![](https://cloud.githubusercontent.com/assets/6482380/7571305/660423a0-f834-11e4-97a4-d3054ae66dcc.png)
 
@@ -480,7 +480,7 @@ home\vijet\felix-framework-5.0.0> java -jar bin\felix.jar
 ```
 _NOTE:_ Make sure you start the felix jar from the HOME directory of the unzipped Felix framework container, not from within the bin folder.
 
-Image coming soon!
+![](https://cloud.githubusercontent.com/assets/6482380/9707368/2e970b42-54d4-11e5-88a5-1d317301b29d.png)
 
 * some important gogo shell commands
 
