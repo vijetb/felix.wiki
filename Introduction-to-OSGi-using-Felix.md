@@ -490,70 +490,58 @@ _NOTE:_ Make sure you start the felix jar from the HOME directory of the unzippe
 g! help                // lists all the commands
 g! help lb             // describes the function of the lb command
 ```
-Image coming soon!
 
 2. lb(List Bundles) - This command list all the bundles and there current states inside the container
 
 ```cmd
 g! lb                  // describes the function of the lb command
 ```
-Image coming soon!
 
 3. install file - This command is used to install the bundle into the container. When the bundle is installed the container assigns a Bundle-Id to the bundle.
 ```cmd
 g! install file://c://vijet//osgi//sampleapp.jar        
 ```
-Image coming soon!
 
 4. resolve - This command is used to resolve the dependencies of the bundle.
  ```cmd
 g! resolve 7        // 7 is the bundle id
 ```
-Image coming soon!
 
 5. start - This command is used to start the bundle. If the bundle is installed it will be resolved and then started.
  ```cmd
 g! start 7        // 7 is the bundle id
 ```
-Image coming soon!
 
 6. stop - This command is used to stop the bundle that is active. If the bundle is active then it will move from the ACTIVE state to the RESOLVED STATE.
  ```cmd
 g! stop 7        // 7 is the bundle id
 ```
-Image coming soon!
-
 
 7. uninstall - this command uninstall the bundle from the container. 
  ```cmd
 g! uninstall 7        // 7 is the bundle id
 ```
-Image coming soon!
 
 8. headers - this command shows all the headers associated with the bundle. Its very useful when we are debugging as we know what are the options that are there in the manifest file when we generated it
 
  ```cmd
 g! headers 7        // 7 is the bundle id
 ```
-Image coming soon!
 
 9. which -  this command shows all the dependencies that are associated with the bundle. This is one of the very important command that can prove to be handy during resolution of the bundles. It clearly tells which is the bundle from which the current bundle is importing the classes.
  ```cmd
 g! which 7        // 7 is the bundle id
 ```
-Image coming soon!
 
 10. refresh - this command refreshes the container for all the bundles. The container needs to be refreshed when we uninstall a bundles as the container is going to cache certain information of the bundles.
  ```cmd
 g! refresh 
 ```
-Image coming soon!
 
 11. update -  this command is used to update the bundle. The container checks the default path and updates the bundle.
  ```cmd
 g! update 7        // 7 is the bundle id
 ```
-Image coming soon!
 
 ## Import Headers and Export Headers
 
@@ -562,18 +550,21 @@ It's worth to learn a bit more about these two headers as most of the time, duri
 ### Exporting packages
 * This header is specified if the bundle wants to expose some of the packages to the other bundles
 * This header is used when we know that there is some other bundle which are is/ are importing these packages
-* If we don't specify this header in the build instruction of the bundle creation, then the build tool will expose all the packages of the bundle to the other bundle (check)
+* If we don't specify this header in the build instruction of the bundle creation, then the build tool will expose all the packages of the bundle to the other bundle
 * If we want to specify only one package of our bundle then it can be exposed like this
+
 ```cmd
 Export-Package: com.vijet.osgisample.helloworld    
 ```
-This header will make all the classes that are present in this bundle to be exposed to the container so that any other bundle can import this package and use it.
+This header will make all the classes that are present in this package to be exposed to the container so that any other bundle can import this package and use it.
+
 * If we want to specify a list of packages to be exposed then we can use a comma delimiter for the list of packages
 ```cmd
 Export-Package: com.vijet.osgisample.helloworld, com.vijet.osgisample.mypackage,com.vijet.osgisample.mypackage1    
 ```
 * If we want to give some additional information of the package 
-TODO
+Export-Package: com.vijet.osgisample.helloworld, com.vijet.osgisample.mypackage,com.vijet.osgisample.mypackage1    
+
 
 
 ## Bundle Resolution Process
