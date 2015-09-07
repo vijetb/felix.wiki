@@ -194,9 +194,9 @@ Import-Package: org.osgi.framework;version="[1.5,2)", javax.naming, org.xml.sax,
 
 ### Description of the Bundle-Headers
 A list of headers can be found at this [link](http://wiki.osgi.org/wiki/Category:Manifest_Header). There are two kinds of Headers:
-* Mandatory Headers
+* Mandatory Headers - 
 These headers are required by the container to recognize the jar as the bundle. If these headers are not present then bundle is considered as a jar.
-* Optional Headers
+* Optional Headers - 
 These headers are not mandatory. These may be given for the developers to understand some information about the bundle or some version information.
 
 1. Bundle-SymbolicName
@@ -209,7 +209,7 @@ Bundle-SymbolicName: Felix-HelloWorld-Sample
 ```
 
 2. Bundle-Version
-This header defines the version of the bundle. Its a String parameter that defines the Version. Its required as the different services can be depending on different versions of the Bundles. Ideally its of the form <<MAJOR>>.<<MINOR>>.<<PATCH>>. Its also a mandatory Field for a jar to be identified as a Bundle in OSGi environment.
+This header defines the version of the bundle. Its a String parameter that defines the Version. Its required as the different services can be depending on different versions of the Bundles. Ideally its of the form << MAJOR >>.<< MINOR >>.<< PATCH >>. Its also a mandatory Field for a jar to be identified as a Bundle in OSGi environment.
 
 ``` txt
 ...
@@ -233,7 +233,7 @@ Bundle-Activator: com.vijet.osgisample.helloworld.HelloWorldActivator
 ```
 
 4. Bundle-ActivationPolicy
-This header defines how the bundles should be started. The possible values for this are currently only one "lazy", which means the bundle will be activated only when it receives a request. If we dont specify this header it will activated as soon as its started.
+This header defines how the bundles should be started. The possible values for this are currently only one "lazy", which means the bundle will be activated only when it receives a request. If we don't specify this header it will activated as soon as its started.
 ``` txt
 ...
 Bundle-ActivationPolicy: lazy
@@ -289,14 +289,14 @@ Bundle-DocURL: https://github.com/vijetb/felix/wiki/
 ```
 
 11. DynamicImport-Package
-This header instructs the container to look for the packages that are specified to locate dynamically during runtime rather than compile time. This header is under confusion and I belive it will be removed. Try not to use this header
+This header instructs the container to look for the packages that are specified to locate dynamically during runtime rather than compile time. This header is under confusion and I believe it will be removed. Try not to use this header
 ``` txt
 ...
 DynamicImport-Package: com.sql.*
 ...
 ```
 What its instructing to the Container is that, when the container is looking for the class, it checks from each of the bundles who are exporting this classes. If any of the components are able to resolve it then it resolves this bundle. There is a chance of getting MethodNotFoundException if the bundle under resolution gets some other reference due to dynamic import if something its not expecting. 
-Example: here are are instructing the container that, the bundle does know who is providing me a SQL connection, i dont mind mySQL, Oracle or any other connection. I will be able to use it. If there are some methods that are there in mySQL and are not there in Oracle and if the resolving bundle refers to MySql instead of Oracle, then the bundle under resolution can not find some of the methods.
+Example: here are are instructing the container that, the bundle does know who is providing me a SQL connection, i dont mind mySQL, Oracle or any other connection. I will be able to use it. If there are some methods that are there in mySQL and are not there in Oracle and if the resolving bundle refers to MySql instead of Oracle, then the bundle under resolution can not find some of the methods and can fail.
 
 12. Export-Package
 This header instructs the container what all packages are going to be exposed from the current bundle. This is optional header. The bundle can also specify how to expose a particular class rather than the whole package. More infomation regarding exposing the bundle can be found here.
@@ -307,10 +307,18 @@ This header instructs the container what all packages are going to be exposed fr
 Export-Package: com.vijet.osgisample.helloworld
 ...
 ```
-This header instructs the container that all the classes that are present under the package _com.vijet.osgisample.helloworld_ will be exposed to the under bundles.
+This header instructs the container that all the classes that are present under the package _com.vijet.osgisample.helloworld_ will be exposed to other bundles.
 
 13. Fragment-Host
-Coming soon!
+Its possible for a single bundle to combine its child bundles into one and expose all the functionality once (although its against the advantages of OSGi, the option is still there). During such case, its possible for the child bundles to define there parent as the host bundle and this is possible using this tag. 
+
+Try not to use this tag unless its absolutely necessary as it can cause some confusion.
+
+``` txt
+...
+Fragment-Host: com.vijet.osgisample.helloworld
+...
+```
 
 14. Bundle-Icon
 This header instructs the container to provide the icon for the bundle. This is optional and not usually used.
@@ -324,7 +332,7 @@ Bundle-Icon: http://www.example.com/sampleIcon.png
 15. Import-Package
 This is an important Header which is usually observed in all the OSGi bundles. This header instructs the container to check if there are any services deployed in the container who are providing these packages. This is necessary when the bundles are depending on some of the classes that needs to be imported by other packages. Multiple packages can be specified by separating the list by ','.
 
-More information on this can be found here.
+More information on this can be found here(Link will go here).
 
 ``` txt
 ...
@@ -333,10 +341,10 @@ Import-Package: com.vijet.osgisample.helloworld
 ```
 
 16. Import-Service
-Coming soon
+This header is used to refer to a service bundle statically. I think this header is now deprecated and should not be used further.
 
 17. Bundle-License
-This header specifies the License under which this bundle can be used.
+This header specifies the License under which this bundle can be used. Human readable description, not much useful for the container.
 
 ``` txt
 ...
@@ -387,7 +395,13 @@ Provide-Capability: language=english,speed=220
 ```
 
 24. Require-Bundle
-Coming soon
+This header can be used to specify the dependency based on the bundle symbolic name directly rather than specifying using packages. Not frequently used.
+ 
+``` txt
+...
+Require-Bundle: com.vijet.osgisample.helloworld.IHelloWorld
+...
+```
 
 25. Require-Capability
 This header is used to consume the details that are exposed by the bundles that are declared Provide-Capability header.
@@ -407,15 +421,16 @@ Bundle-RequiredExecutionEnvironment: Java-SE-1.7, Windows-7
 ```
 
 27. Service-Component
-Coming soon
-29. Bundle-UpdateLocation
+This header is used when bundles are built using declarative services. When using declarative services, a config file has to be provided and this header provides the path for that.
+
+28. Bundle-UpdateLocation
 This header specifies the location where the updates to the Bundle will be placed. This Bundle that is waiting to be updated will invoke Bundle.Update() method. If any bundle has specified this header, then the container will look for the file under that path and if there are any files then it will update the bundle.
 ``` txt
 ...
 Bundle-UpdateLocation: ./vijet/helloworld
 ...
 ```
-30. Bundle-Vendor
+29. Bundle-Vendor
 This header is for human consumption and it has nothing to do with the OSGi container. It just specifies who is the vendor of the Bundle.
 
 ``` txt
