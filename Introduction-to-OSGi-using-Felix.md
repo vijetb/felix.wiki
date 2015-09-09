@@ -563,9 +563,9 @@ This header will make all the classes that are present in this package to be exp
 Export-Package: com.vijet.osgisample.helloworld, com.vijet.osgisample.mypackage,com.vijet.osgisample.mypackage1    
 ```
 * If we want to give some additional information of the package 
+```cmd
 Export-Package: com.vijet.osgisample.helloworld, com.vijet.osgisample.mypackage,com.vijet.osgisample.mypackage1    
-
-
+```
 
 ## Bundle Resolution Process
 
